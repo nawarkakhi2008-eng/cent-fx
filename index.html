@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>سنت | Cent — Ultra FX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07090F;
+      --glass: rgba(18, 24, 38, 0.72);
+      --glass-strong: rgba(25, 34, 54, 0.9);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --emerald: #10B981;
+      --emerald-glow: rgba(16, 185, 129, 0.25);
+      --crimson: #F43F5E;
+      --crimson-glow: rgba(244, 63, 94, 0.25);
+      --gold: #F59E0B;
+      --mesh-1: rgba(16, 185, 129, 0.22);
+      --mesh-2: rgba(59, 130, 246, 0.2);
+      --mesh-3: rgba(245, 158, 11, 0.14);
+    }
+
+    [data-theme="light"] {
+      --bg: #EEF2F7;
+      --glass: rgba(255, 255, 255, 0.76);
+      --glass-strong: rgba(255, 255, 255, 0.95);
+      --border: rgba(15, 23, 42, 0.09);
+      --text: #0B1220;
+      --muted: #64748B;
+      --mesh-1: rgba(16, 185, 129, 0.18);
+      --mesh-2: rgba(14, 165, 233, 0.18);
+      --mesh-3: rgba(245, 158, 11, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 104px;
+      position: relative;
+    }
+
+    .ambient {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 10%, var(--mesh-1), transparent 42%),
+        radial-gradient(circle at 88% 22%, var(--mesh-2), transparent 45%),
+        radial-gradient(circle at 50% 92%, var(--mesh-3), transparent 50%);
+      filter: blur(28px);
+    }
+
+    .ticker-wrap {
+      width: 100%; overflow: hidden; border-bottom: 1px solid var(--border);
+      background: var(--glass); backdrop-filter: blur(14px);
+    }
+
+    .ticker {
+      display: flex; gap: 24px; padding: 9px 16px; width: max-content;
+      animation: scrollTicker 26s linear infinite;
+      font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 600;
+    }
+
+    @keyframes scrollTicker { 0% { transform: translateX(0); } 100% { transform: translateX(50%); } }
+    .tick-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .up { color: var(--emerald); }
+    .down { color: var(--crimson); }
+
+    .container { max-width: 500px; margin: 0 auto; padding: 16px 14px; }
+
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .logo-ring {
+      width: 44px; height: 44px; border-radius: 15px;
+      background: linear-gradient(135deg, var(--emerald), #0EA5E9);
+      padding: 2px; box-shadow: 0 10px 26px var(--emerald-glow);
+    }
+    .logo-inner {
+      width: 100%; height: 100%; border-radius: 13px; background: var(--bg);
+      display: grid; place-items: center; font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 22px;
+    }
+    .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+    .brand p { font-size: 11px; color: var(--muted); }
+
+    .actions { display: flex; gap: 8px; align-items: center; }
+    .pulse-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+      background: var(--emerald-glow); color: var(--emerald); font-size: 12px; font-weight: 700;
+      border: 1px solid rgba(16,185,129,0.28);
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); animation: blink 1.4s infinite; }
+    @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.35;transform:scale(1.35)} }
+
+    .btn-glass {
+      width: 38px; height: 38px; border-radius: 13px; border: 1px solid var(--border);
+      background: var(--glass); color: var(--text); font-size: 16px; cursor: pointer; backdrop-filter: blur(12px);
+    }
+
+    .spotlight {
+      background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(18px);
+      border-radius: 28px; padding: 20px; margin-bottom: 14px; position: relative; overflow: hidden;
+    }
+    .spotlight::after {
+      content: ""; position: absolute; top: -60px; left: -60px; width: 170px; height: 170px;
+      background: radial-gradient(circle, var(--emerald-glow), transparent 70%); pointer-events: none;
+    }
+
+    .spot-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .spot-pair { font-size: 13px; color: var(--muted); }
+    .spot-code { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; color: var(--text); }
+
+    .tf-group { display: flex; gap: 4px; background: rgba(148,163,184,0.14); padding: 3px; border-radius: 10px; }
+    .tf-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700;
+      padding: 4px 8px; border-radius: 8px; cursor: pointer;
+    }
+    .tf-btn.active { background: var(--glass-strong); color: var(--text); }
+
+    .spot-price-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 12px; }
+    .big-num { font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: -1.5px; }
+    .mini-meta { text-align: left; font-size: 12px; color: var(--muted); }
+    .mini-meta strong { color: var(--text); font-family: 'Space Grotesk', sans-serif; }
+
+    .chart-svg { width: 100%; height: 74px; display: block; }
+    .spot-foot {
+      display: flex; justify-content: space-between; align-items: center; font-size: 11px;
+      color: var(--muted); margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .pills { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 2px; }
+    .pill {
+      border: 1px solid var(--border); background: var(--glass); color: var(--muted);
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .pill.active { background: var(--text); color: var(--bg); border-color: transparent; }
+
+    .cards { display: grid; gap: 10px; }
+    .fx-card {
+      background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(14px);
+      border-radius: 22px; padding: 15px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      cursor: pointer; transition: transform 0.16s ease, border-color 0.25s ease, background 0.35s ease;
+    }
+    .fx-card:active { transform: scale(0.98); }
+    .fx-card.flash-up { border-color: var(--emerald); background: var(--emerald-glow); }
+    .fx-card.flash-down { border-color: var(--crimson); background: var(--crimson-glow); }
+
+    .fx-left { display: flex; align-items: center; gap: 12px; }
+    .fx-badge {
+      width: 44px; height: 44px; border-radius: 15px; background: rgba(148,163,184,0.14);
+      display: grid; place-items: center; font-size: 21px;
+    }
+    .fx-name { font-size: 14px; font-weight: 700; }
+    .fx-code { font-family: 'Space Grotesk', sans-serif; font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .fx-right { display: flex; gap: 14px; text-align: center; direction: ltr; font-family: 'Space Grotesk', sans-serif; }
+    .price-box small { display: block; font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 10px; color: var(--muted); }
+    .price-box strong { font-size: 14px; font-weight: 700; }
+
+    .panel {
+      background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(16px);
+      border-radius: 26px; padding: 18px;
+    }
+    .field {
+      background: rgba(148,163,184,0.11); border: 1px solid var(--border);
+      border-radius: 18px; padding: 12px 14px; margin-bottom: 10px;
+    }
+    .field-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .field select { background: transparent; border: none; color: var(--text); font-weight: 700; font-size: 14px; outline: none; cursor: pointer; }
+    .field input { width: 100%; background: transparent; border: none; color: var(--text); font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; outline: none; }
+    .swap-row { display: flex; justify-content: center; margin: -4px 0 6px; }
+    .swap-circle { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border); background: var(--glass-strong); color: var(--text); font-size: 18px; cursor: pointer; }
+    .rate-summary { text-align: center; font-size: 13px; color: var(--muted); margin-top: 8px; }
+    .rate-summary strong { color: var(--emerald); font-family: 'Space Grotesk', sans-serif; }
+
+    .dock {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      width: min(360px, calc(100% - 28px)); background: var(--glass-strong); border: 1px solid var(--border);
+      backdrop-filter: blur(20px); border-radius: 24px; padding: 6px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28); z-index: 20;
+    }
+    .dock-btn {
+      border: none; background: transparent; color: var(--muted); padding: 9px 6px; border-radius: 18px;
+      font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .dock-btn.active { background: var(--text); color: var(--bg); }
+  </style>
+</head>
+<body>
+  <div class="ambient"></div>
+  <div class="ticker-wrap"><div class="ticker" id="tickerTrack"></div></div>
+
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-ring"><div class="logo-inner">¢</div></div>
+        <div>
+          <h1>سنت</h1>
+          <p>استعلام صرف لحظي • بدون حوالات</p>
+        </div>
+      </div>
+      <div class="actions">
+        <div class="pulse-chip"><span class="dot"></span><span>LIVE</span></div>
+        <button class="btn-glass" id="themeToggle" title="تبديل المظهر">☀️</button>
+      </div>
+    </header>
+
+    <section class="spotlight">
+      <div class="spot-head">
+        <div>
+          <div class="spot-pair" id="spotLabel">دولار أمريكي / ليرة سورية</div>
+          <div class="spot-code" id="spotCode">USD / SYP</div>
+        </div>
+        <div class="tf-group">
+          <button class="tf-btn active" data-tf="1D">1D</button>
+          <button class="tf-btn" data-tf="1W">1W</button>
+          <button class="tf-btn" data-tf="1M">1M</button>
+        </div>
+      </div>
+      <div class="spot-price-row">
+        <div class="big-num" id="spotSell">142.14</div>
+        <div class="mini-meta">
+          <div>شراء: <strong id="spotBuy">140.50</strong></div>
+          <div class="up" id="spotDelta">▲ +0.08%</div>
+        </div>
+      </div>
+      <svg class="chart-svg" viewBox="0 0 360 74" fill="none">
+        <defs>
+          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#10B981" stop-opacity="0.38"/>
+            <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path id="areaPath" d="" fill="url(#areaGrad)"/>
+        <path id="linePath" d="" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="spot-foot">
+        <span id="clockText">آخر تحديث: --:--:--</span>
+        <span id="netStatus">مزامنة تلقائية نشطة</span>
+      </div>
+    </section>
+
+    <section class="section active" id="tab-markets">
+      <div class="pills">
+        <button class="pill active" data-filter="all">الكل</button>
+        <button class="pill" data-filter="syp">مقابل الليرة</button>
+        <button class="pill" data-filter="global">تقاطع عالمي</button>
+      </div>
+      <div class="cards" id="cardsList"></div>
+    </section>
+
+    <section class="section" id="tab-converter">
+      <div class="panel">
+        <div class="field">
+          <div class="field-top">
+            <select id="fromSel">
+              <option value="USD" selected>🇺🇸 USD — دولار</option>
+              <option value="EUR">🇪🇺 EUR — يورو</option>
+              <option value="AED">🇦🇪 AED — درهم</option>
+              <option value="SAR">🇸🇦 SAR — ريال</option>
+              <option value="JOD">🇯🇴 JOD — دينار</option>
+              <option value="SYP">🇸🇾 SYP — ليرة</option>
+            </select>
+            <small style="color:var(--muted)">المبلغ</small>
+          </div>
+          <input type="number" id="amtInput" value="100" min="0" step="any" />
+        </div>
+        <div class="swap-row"><button class="swap-circle" id="swapBtn">⇅</button></div>
+        <div class="field">
+          <div class="field-top">
+            <select id="toSel">
+              <option value="SYP" selected>🇸🇾 SYP — ليرة</option>
+              <option value="USD">🇺🇸 USD — دولار</option>
+              <option value="EUR">🇪🇺 EUR — يورو</option>
+              <option value="AED">🇦🇪 AED — درهم</option>
+              <option value="SAR">🇸🇦 SAR — ريال</option>
+              <option value="JOD">🇯🇴 JOD — دينار</option>
+            </select>
+            <small style="color:var(--muted)">النتيجة</small>
+          </div>
+          <input type="text" id="resInput" readonly value="14,050.00" />
+        </div>
+        <div class="rate-summary" id="rateSummary">1 USD = <strong>140.50 SYP</strong></div>
+      </div>
+    </section>
+
+    <section class="section" id="tab-info">
+      <div class="panel">
+        <h3 style="font-size:16px; margin-bottom:8px;">عن تطبيق سنت (Cent)</h3>
+        <p style="font-size:13px; color:var(--muted); line-height:1.8;">
+          منصة استعلام فوري لأسعار الصرف بدون أي خدمات حوالات. تجمع بين التحديث التلقائي للعملات العالمية وطبقة حماية للأسعار المحلية.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <nav class="dock">
+    <button class="dock-btn active" data-tab="markets"><span>📊</span><span>الأسعار</span></button>
+    <button class="dock-btn" data-tab="converter"><span>⚡</span><span>الحاسبة</span></button>
+    <button class="dock-btn" data-tab="info"><span>✦</span><span>حول</span></button>
+  </nav>
+    <script>
+    const pairs = [
+      { id:'USD_SYP', group:'syp', flag:'🇺🇸', name:'دولار أمريكي / ليرة سورية', code:'USD / SYP', buy:140.50, sell:142.14, dec:2, chg:'+0.08%' },
+      { id:'EUR_SYP', group:'syp', flag:'🇪🇺', name:'يورو / ليرة سورية', code:'EUR / SYP', buy:148.83, sell:151.78, dec:2, chg:'+0.12%' },
+      { id:'AED_SYP', group:'syp', flag:'🇦🇪', name:'درهم إماراتي / ليرة سورية', code:'AED / SYP', buy:37.96, sell:38.70, dec:2, chg:'+0.04%' },
+      { id:'SAR_SYP', group:'syp', flag:'🇸🇦', name:'ريال سعودي / ليرة سورية', code:'SAR / SYP', buy:37.14, sell:37.87, dec:2, chg:'+0.03%' },
+      { id:'JOD_SYP', group:'syp', flag:'🇯🇴', name:'دينار أردني / ليرة سورية', code:'JOD / SYP', buy:196.59, sell:200.47, dec:2, chg:'+0.09%' },
+      { id:'EUR_USD', group:'global', flag:'🇪🇺', name:'يورو / دولار أمريكي', code:'EUR / USD', buy:1.0541, sell:1.0654, dec:4, chg:'-0.11%' },
+      { id:'USD_TRY', group:'global', flag:'🇹🇷', name:'دولار أمريكي / ليرة تركية', code:'USD / TRY', buy:51.20, sell:55.00, dec:2, chg:'-0.25%' },
+      { id:'USD_AED', group:'global', flag:'🇦🇪', name:'دولار أمريكي / درهم إماراتي', code:'USD / AED', buy:3.66, sell:3.73, dec:2, chg:'-0.02%' },
+      { id:'USD_SAR', group:'global', flag:'🇸🇦', name:'دولار أمريكي / ريال سعودي', code:'USD / SAR', buy:3.74, sell:3.82, dec:2, chg:'-0.01%' }
+    ];
+
+    const seriesMap = {
+      '1D': [52, 48, 50, 39, 43, 30, 34, 22, 25, 16],
+      '1W': [62, 58, 49, 53, 41, 36, 39, 28, 20, 14],
+      '1M': [66, 61, 57, 50, 46, 48, 35, 29, 24, 12]
+    };
+
+    let filterMode = 'all', spotId = 'USD_SYP', currentTf = '1D';
+    const fmt = (n, d = 2) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+    function drawChart(tf = currentTf) {
+      const pts = seriesMap[tf] || seriesMap['1D'];
+      const step = 360 / (pts.length - 1);
+      const lineD = pts.map((y, i) => `${i === 0 ? 'M' : 'L'} ${(i * step).toFixed(1)} ${y}`).join(' ');
+      document.getElementById('linePath').setAttribute('d', lineD);
+      document.getElementById('areaPath').setAttribute('d', `${lineD} L 360 74 L 0 74 Z`);
+    }
+
+    function renderTicker() {
+      const items = pairs.slice(0, 6).map(p => {
+        const isDown = p.chg.startsWith('-');
+        return `<span class="tick-item">${p.flag} ${p.code} <strong>${fmt(p.sell, p.dec)}</strong> <span class="${isDown ? 'down' : 'up'}">${p.chg}</span></span>`;
+      }).join('');
+      document.getElementById('tickerTrack').innerHTML = items + items;
+    }
+
+    function renderCards(flashMap = {}) {
+      const list = filterMode === 'all' ? pairs : pairs.filter(p => p.group === filterMode);
+      document.getElementById('cardsList').innerHTML = list.map(p => {
+        const fClass = flashMap[p.id] === 'up' ? 'flash-up' : flashMap[p.id] === 'down' ? 'flash-down' : '';
+        return `<article class="fx-card ${fClass}" onclick="selectSpot('${p.id}')"><div class="fx-left"><div class="fx-badge">${p.flag}</div><div><div class="fx-name">${p.name}</div><div class="fx-code">${p.code}</div></div></div><div class="fx-right"><div class="price-box"><small>شراء</small><strong>${fmt(p.buy, p.dec)}</strong></div><div class="price-box"><small>بيع</small><strong>${fmt(p.sell, p.dec)}</strong></div></div></article>`;
+      }).join('');
+      updateSpotlight();
+      calcConvert();
+    }
+
+    function selectSpot(id) { spotId = id; updateSpotlight(); }
+
+    function updateSpotlight() {
+      const p = pairs.find(x => x.id === spotId) || pairs[0];
+      document.getElementById('spotLabel').textContent = p.name;
+      document.getElementById('spotCode').textContent = p.code;
+      document.getElementById('spotSell').textContent = fmt(p.sell, p.dec);
+      document.getElementById('spotBuy').textContent = fmt(p.buy, p.dec);
+      const deltaEl = document.getElementById('spotDelta');
+      const isDown = p.chg.startsWith('-');
+      deltaEl.className = isDown ? 'down' : 'up';
+      deltaEl.textContent = `${isDown ? '▼' : '▲'} ${p.chg}`;
+    }
+
+    async function syncGlobal() {
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/USD');
+        if (!res.ok) throw new Error();
+        const r = (await res.json()).rates;
+        if (!r) return;
+        const flash = {};
+        const setPair = (id, buy, spread) => {
+          const item = pairs.find(x => x.id === id);
+          if (!item || !buy) return;
+          flash[id] = buy > item.buy ? 'up' : (buy < item.buy ? 'down' : '');
+          item.buy = buy;
+          item.sell = buy * (1 + spread);
+        };
+        if (r.EUR) setPair('EUR_USD', 1 / r.EUR, 0.01);
+        if (r.TRY) setPair('USD_TRY', r.TRY, 0.03);
+        if (r.AED) setPair('USD_AED', r.AED, 0.015);
+        if (r.SAR) setPair('USD_SAR', r.SAR, 0.018);
+        document.getElementById('netStatus').textContent = 'متصل • تحديث عالمي مباشر';
+        renderCards(flash);
+        renderTicker();
+      } catch {
+        document.getElementById('netStatus').textContent = 'وضع الحماية المحلي نشط';
+      }
+    }
+
+    function getSypRate(c) {
+      if (c === 'SYP') return 1;
+      const p = pairs.find(x => x.id === `${c}_SYP`);
+      return p ? p.buy : 1;
+    }
+
+    function calcConvert() {
+      const from = document.getElementById('fromSel').value, to = document.getElementById('toSel').value;
+      const amt = parseFloat(document.getElementById('amtInput').value) || 0;
+      const fRate = getSypRate(from), tRate = getSypRate(to);
+      const out = (amt * fRate) / tRate, unit = fRate / tRate;
+      document.getElementById('resInput').value = fmt(out, out >= 100 ? 2 : 4);
+      document.getElementById('rateSummary').innerHTML = `1 ${from} = <strong>${fmt(unit, unit >= 10 ? 2 : 4)} ${to}</strong>`;
+    }
+
+    document.querySelectorAll('.pill').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); filterMode = btn.dataset.filter; renderCards();
+    }));
+
+    document.querySelectorAll('.tf-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); currentTf = btn.dataset.tf; drawChart(currentTf);
+    }));
+
+    document.querySelectorAll('.dock-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+    }));
+
+    ['amtInput', 'fromSel', 'toSel'].forEach(id => document.getElementById(id).addEventListener('input', calcConvert));
+    document.getElementById('swapBtn').addEventListener('click', () => {
+      const f = document.getElementById('fromSel'), t = document.getElementById('toSel');
+      [f.value, t.value] = [t.value, f.value]; calcConvert();
+    });
+
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      document.documentElement.setAttribute('data-theme', isLight ? 'dark' : 'light');
+      themeBtn.textContent = isLight ? '☀️' : '🌙';
+    });
+
+    function tickClock() {
+      document.getElementById('clockText').textContent = `آخر تحديث: ${new Date().toLocaleTimeString('en-GB', { hour12: false })}`;
+    }
+
+    drawChart('1D'); renderTicker(); renderCards(); tickClock(); syncGlobal();
+    setInterval(syncGlobal, 60000); setInterval(tickClock, 1000);
+  </script>
+</body>
+</html>
