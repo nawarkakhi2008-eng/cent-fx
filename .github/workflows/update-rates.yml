@@ -2,7 +2,7 @@ name: Update SYP Rates
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -45,12 +45,21 @@ jobs:
               nums = [float(x.replace(',', '')) for x in re.findall(r'\b\d{2,5}(?:\.\d{1,2})?\b', html)]
               candidates = [norm(x) for x in nums if norm(x) and 50 <= norm(x) <= 500]
               if len(candidates) >= 2:
+                  old_usd = pairs.get('USD_SYP', {})
+                  old_buy = float(old_usd.get('buy') or 0)
                   buy, sell = sorted(candidates[:2])
                   pairs['USD_SYP'] = {
                       'buy': buy,
                       'sell': sell,
-                      'chg': pairs.get('USD_SYP', {}).get('chg', '0.00%')
+                      'chg': old_usd.get('chg', '0.00%')
                   }
+                  if old_buy > 0 and buy != old_buy:
+                      ratio = buy / old_buy
+                      for k in ('EUR_SYP', 'SAR_SYP', 'AED_SYP', 'JOD_SYP'):
+                          p = pairs.get(k)
+                          if isinstance(p, dict) and p.get('buy') and p.get('sell'):
+                              p['buy'] = round(float(p['buy']) * ratio, 2)
+                              p['sell'] = round(float(p['sell']) * ratio, 2)
                   updated = True
           except Exception:
               pass
