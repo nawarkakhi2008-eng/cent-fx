@@ -301,7 +301,7 @@
       <div class="panel">
         <h3 style="font-size:16px; margin-bottom:8px;">عن تطبيق سنت (Cent)</h3>
         <p style="font-size:13px; color:var(--muted); line-height:1.8;">
-          منصة استعلام فوري لأسعار الصرف بدون أي خدمات حوالات. تجمع بين التحديث التلقائي للعملات العالمية وطبقة حماية للأسعار المحلية.
+          منصة استعلام فوري لأسعار الصرف بدون أي خدمات حوالات. تجمع بين التحديث التلقائي للعملات العالمية وقراءة أسعار الليرة الجديدة من rates.json مع حماية تلقائية للأصفار.
         </p>
       </div>
     </section>
@@ -333,6 +333,12 @@
 
     let filterMode = 'all', spotId = 'USD_SYP', currentTf = '1D';
     const fmt = (n, d = 2) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+    function normalizeNewSyp(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n) || n <= 0) return null;
+      return n > 1000 ? n / 100 : n;
+    }
 
     function drawChart(tf = currentTf) {
       const pts = seriesMap[tf] || seriesMap['1D'];
@@ -374,6 +380,29 @@
       deltaEl.textContent = `${isDown ? '▼' : '▲'} ${p.chg}`;
     }
 
+    async function syncLocalRates() {
+      try {
+        const res = await fetch(`./rates.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const map = data && data.pairs ? data.pairs : {};
+        const flash = {};
+        Object.entries(map).forEach(([id, v]) => {
+          const item = pairs.find(p => p.id === id);
+          if (!item || !v) return;
+          const buy = normalizeNewSyp(v.buy);
+          const sell = normalizeNewSyp(v.sell);
+          if (!buy || !sell) return;
+          flash[id] = buy > item.buy ? 'up' : (buy < item.buy ? 'down' : '');
+          item.buy = buy;
+          item.sell = sell;
+          if (typeof v.chg === 'string') item.chg = v.chg;
+        });
+        renderCards(flash);
+        renderTicker();
+      } catch {}
+    }
+
     async function syncGlobal() {
       try {
         const res = await fetch('https://open.er-api.com/v6/latest/USD');
@@ -392,7 +421,7 @@
         if (r.TRY) setPair('USD_TRY', r.TRY, 0.03);
         if (r.AED) setPair('USD_AED', r.AED, 0.015);
         if (r.SAR) setPair('USD_SAR', r.SAR, 0.018);
-        document.getElementById('netStatus').textContent = 'متصل • تحديث عالمي مباشر';
+        document.getElementById('netStatus').textContent = 'متصل • تحديث عالمي + محلي';
         renderCards(flash);
         renderTicker();
       } catch {
@@ -449,8 +478,9 @@
       document.getElementById('clockText').textContent = `آخر تحديث: ${new Date().toLocaleTimeString('en-GB', { hour12: false })}`;
     }
 
-    drawChart('1D'); renderTicker(); renderCards(); tickClock(); syncGlobal();
-    setInterval(syncGlobal, 60000); setInterval(tickClock, 1000);
+    drawChart('1D'); renderTicker(); renderCards(); tickClock();
+    syncLocalRates(); syncGlobal();
+    setInterval(syncLocalRates, 60000); setInterval(syncGlobal, 60000); setInterval(tickClock, 1000);
   </script>
 </body>
 </html>
